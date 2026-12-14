@@ -2,7 +2,7 @@
 
 - [x] Read the complete specification and inspect the initial application.
 - [x] Research mandatory-provider authentication and document architecture and secure credential requirements.
-- [ ] Connect and validate the user's own new Supabase project — user confirmed project is created; waiting on External Supabase connection in Project Settings.
+- [ ] Validate the user's own Supabase project — user reports External Supabase connection completed; credentials are not exposed to this session, requesting required values securely rather than asking to reconnect.
 - [x] Verify OpenRouter authentication and Zernio permitted profile access with real read-only provider calls.
 - [ ] Validate actual OpenRouter inference/costs and Zernio creator operations — pending foundation and authorized capability tests.
 - [x] Connect and authenticate Flutterwave V4 live — provider and application credential paths returned HTTP 200 on read-only customer access; no funds moved.
