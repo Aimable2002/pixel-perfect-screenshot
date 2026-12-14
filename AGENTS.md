@@ -35,3 +35,5 @@ use the editor.
 - Mandatory provider adapters are server-only OpenRouter, Flutterwave V4 and Zernio V2; preserve provider-reported costs and capability limitations.
 - Persist workflow state and financial records independently of browser sessions; retries must not duplicate consequential operations.
 - Keep provider credentials in private connectors or Secrets, never source files; connector authentication checks are not end-to-end workflow validation.
+
+- External Supabase configuration uses KALIZA_SUPABASE_URL, KALIZA_SUPABASE_PUBLISHABLE_KEY, KALIZA_SUPABASE_SECRET_KEY and KALIZA_DATABASE_URL because SUPABASE_ secret names are platform-reserved; privileged values remain server-only.

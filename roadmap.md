@@ -2,7 +2,8 @@
 
 - [x] Read the complete specification and inspect the initial application.
 - [x] Research mandatory-provider authentication and document architecture and secure credential requirements.
-- [ ] Validate the user's own Supabase project — user reports External Supabase connection completed; credentials are not exposed to this session, requesting required values securely rather than asking to reconnect.
+- [x] Securely collect external Supabase credentials and verify trusted-server Auth, Storage and Data API access (HTTP 200); no records changed.
+- [ ] Verify Supabase publishable access and direct PostgreSQL connection — both checks still fail after secure correction; causes not fully confirmed, native attachment not inspectable from current tools.
 - [x] Verify OpenRouter authentication and Zernio permitted profile access with real read-only provider calls.
 - [ ] Validate actual OpenRouter inference/costs and Zernio creator operations — pending foundation and authorized capability tests.
 - [x] Connect and authenticate Flutterwave V4 live — provider and application credential paths returned HTTP 200 on read-only customer access; no funds moved.
