@@ -2,7 +2,7 @@
 
 - [x] Read the complete specification and inspect the initial application.
 - [x] Research mandatory-provider authentication and document architecture and secure credential requirements.
-- [ ] Connect and validate the user's own new Supabase project — waiting on user-owned project connection.
+- [ ] Connect and validate the user's own new Supabase project — user confirmed project is created; waiting on External Supabase connection in Project Settings.
 - [x] Verify OpenRouter authentication and Zernio permitted profile access with real read-only provider calls.
 - [ ] Validate actual OpenRouter inference/costs and Zernio creator operations — pending foundation and authorized capability tests.
 - [ ] Connect Flutterwave V4 test/live — test setup declined; waiting on user direction, do not retry without consent.
