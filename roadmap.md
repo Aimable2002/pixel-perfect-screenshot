@@ -3,7 +3,8 @@
 - [x] Read the complete specification and inspect the initial application.
 - [x] Research mandatory-provider authentication and document architecture and secure credential requirements.
 - [x] Securely collect external Supabase credentials and verify trusted-server Auth, Storage and Data API access (HTTP 200); no records changed.
-- [ ] Verify Supabase publishable access and direct PostgreSQL connection — publishable Data API remains HTTP 401; direct driver test fails during connection configuration handling, before a successful query. Trusted-server Data API remains HTTP 200. Await the native connection health shown in Lovable; organization-owned replacement authorized only if needed, but organization provisioning access is not available in this session.
+- [x] Native Supabase connection attached; read access verified; user chose to reuse the existing 55-table Kaliza schema.
+- [ ] (superseded) Verify Supabase publishable access and direct PostgreSQL connection — publishable Data API remains HTTP 401; direct driver test fails during connection configuration handling, before a successful query. Trusted-server Data API remains HTTP 200. Await the native connection health shown in Lovable; organization-owned replacement authorized only if needed, but organization provisioning access is not available in this session.
 - [x] Verify OpenRouter authentication and Zernio permitted profile access with real read-only provider calls.
 - [ ] Validate actual OpenRouter inference/costs and Zernio creator operations — pending foundation and authorized capability tests.
 - [x] Connect and authenticate Flutterwave V4 live — provider and application credential paths returned HTTP 200 on read-only customer access; no funds moved.
@@ -15,3 +16,5 @@
 - [ ] Finance: V4 payments, country/FX registry, immutable ledgers, configurable verified-performance earnings and payouts — blocked on foundation/provider capability verification and disclosed compensation rates.
 - [ ] Autonomous operations: durable monitoring, notifications, recovery and administrative controls — blocked on foundation and notification account setup.
 - [ ] End-to-end verification, security checks, backups and launch preparation — blocked on preceding stages and live account approval.
+
+- [ ] Map existing schema to the specification and plan additive gaps (6 tables lack access policies; leaked-password protection off).

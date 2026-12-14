@@ -37,3 +37,4 @@ use the editor.
 - Keep provider credentials in private connectors or Secrets, never source files; connector authentication checks are not end-to-end workflow validation.
 
 - External Supabase configuration uses KALIZA_SUPABASE_URL, KALIZA_SUPABASE_PUBLISHABLE_KEY, KALIZA_SUPABASE_SECRET_KEY and KALIZA_DATABASE_URL because SUPABASE_ secret names are platform-reserved; privileged values remain server-only.
+- Reuse the existing Kaliza schema in the connected Supabase; change it only with additive migrations, never drop or recreate tables, because it holds live users and financial records.
