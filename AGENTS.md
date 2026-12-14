@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Kaliza architecture
+- Keep business, creator and administrator authorization separate and validate access server-side; page guards alone do not protect data.
+- Use the user-owned external Supabase as the persistent source of truth; do not enable a replacement Cloud database.
+- Mandatory provider adapters are server-only OpenRouter, Flutterwave V4 and Zernio V2; preserve provider-reported costs and capability limitations.
+- Persist workflow state and financial records independently of browser sessions; retries must not duplicate consequential operations.
+- Keep provider credentials in private connectors or Secrets, never source files; connector authentication checks are not end-to-end workflow validation.

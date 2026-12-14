@@ -3,8 +3,10 @@
 - [x] Read the complete specification and inspect the initial application.
 - [x] Research mandatory-provider authentication and document architecture and secure credential requirements.
 - [ ] Connect and validate the user's own new Supabase project — waiting on user-owned project connection.
-- [ ] Validate OpenRouter, Zernio and Flutterwave V4 test credentials — waiting on secure credential submission.
-- [ ] Confirm merchant country, launch markets, permitted payment capabilities and payout hosting/IP requirements — waiting on account details and provider tests.
+- [x] Verify OpenRouter authentication and Zernio permitted profile access with real read-only provider calls.
+- [ ] Validate actual OpenRouter inference/costs and Zernio creator operations — pending foundation and authorized capability tests.
+- [ ] Connect Flutterwave V4 test/live — test setup declined; waiting on user direction, do not retry without consent.
+- [ ] Confirm launch markets, permitted payment capabilities and payout hosting/IP requirements — Rwanda merchant registration confirmed; remaining details and provider tests pending.
 - [ ] Foundation: authentication/roles, RLS business isolation, persistent knowledge, workflow queue and provider adapters — blocked on Supabase.
 - [ ] Intelligence: research, routing, sourced memory, consent-protected shared intelligence and actual-cost accounting — blocked on foundation/OpenRouter.
 - [ ] Creator execution: onboarding, approvals, assignments, quality review and verified platform evidence — blocked on foundation/Zernio.
