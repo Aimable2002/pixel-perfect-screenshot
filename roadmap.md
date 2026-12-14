@@ -18,3 +18,5 @@
 - [ ] End-to-end verification, security checks, backups and launch preparation — blocked on preceding stages and live account approval.
 
 - [ ] Map existing schema to the specification and plan additive gaps (6 tables lack access policies; leaked-password protection off).
+- [x] App shell: homepage, sign-in (business/creator), overview, agent chat with real AI billing, wallet, creator hub, admin status.
+- [ ] Flutterwave deposits, campaign approval flow, Zernio creator account connection.

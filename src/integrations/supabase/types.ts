@@ -3632,7 +3632,7 @@ export type Database = {
       }
     }
     Enums: {
-      app_role: "user" | "admin"
+      app_role: "user" | "admin" | "creator"
       ledger_type:
         | "deposit_gross"
         | "marketing_fee"
@@ -3770,7 +3770,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      app_role: ["user", "admin"],
+      app_role: ["user", "admin", "creator"],
       ledger_type: [
         "deposit_gross",
         "marketing_fee",

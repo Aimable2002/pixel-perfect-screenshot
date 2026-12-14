@@ -38,3 +38,5 @@ use the editor.
 
 - External Supabase configuration uses KALIZA_SUPABASE_URL, KALIZA_SUPABASE_PUBLISHABLE_KEY, KALIZA_SUPABASE_SECRET_KEY and KALIZA_DATABASE_URL because SUPABASE_ secret names are platform-reserved; privileged values remain server-only.
 - Reuse the existing Kaliza schema in the connected Supabase; change it only with additive migrations, never drop or recreate tables, because it holds live users and financial records.
+- Signed-in pages live under src/routes/_authenticated (client-only gate); every server function uses requireSupabaseAuth and checks business ownership or admin role itself.
+- AI calls go through the OpenRouter connector in src/lib/kaliza.server.ts with model routes in MODEL_ROUTES; each call reserves credits first and settles at provider cost × platform markup.
