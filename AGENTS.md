@@ -37,6 +37,10 @@ use the editor.
 - Keep provider credentials in private connectors or Secrets, never source files; connector authentication checks are not end-to-end workflow validation.
 
 - External Supabase configuration uses KALIZA_SUPABASE_URL, KALIZA_SUPABASE_PUBLISHABLE_KEY, KALIZA_SUPABASE_SECRET_KEY and KALIZA_DATABASE_URL because SUPABASE_ secret names are platform-reserved; privileged values remain server-only.
-- Reuse the existing Kaliza schema in the connected Supabase; change it only with additive migrations, never drop or recreate tables, because it holds live users and financial records.
+- Reuse the existing Kaliza schema where it fits; the database is pre-launch (owner confirmed not live), so restructuring is allowed, but financial ledgers stay append-only.
 - Signed-in pages live under src/routes/_authenticated (client-only gate); every server function uses requireSupabaseAuth and checks business ownership or admin role itself.
 - AI calls go through the OpenRouter connector in src/lib/kaliza.server.ts with model routes in MODEL_ROUTES; each call reserves credits first and settles at provider cost × platform markup.
+
+- Creator campaigns live in creator_campaigns/campaign_assignments/campaign_submissions/campaign_publications/performance_snapshots/creator_earnings/creator_payouts; the legacy Meta-ads `campaigns` table is unused.
+- Flutterwave V4 calls go through src/lib/flutterwave.server.ts (gateway connector udc_kaliza_flutterwave_v4_live) with X-Trace-Id/X-Idempotency-Key on every write; payments are verified by GET /charges/{id} before kaliza_complete_payment.
+- Creator pay = verified views/1000 × view rate + verified watch hours × watch-hour rate (src/lib/compensation.ts); unavailable metrics count as unavailable, never zero-filled.
