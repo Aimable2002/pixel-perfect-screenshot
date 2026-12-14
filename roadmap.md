@@ -5,7 +5,8 @@
 - [ ] Connect and validate the user's own new Supabase project — user confirmed project is created; waiting on External Supabase connection in Project Settings.
 - [x] Verify OpenRouter authentication and Zernio permitted profile access with real read-only provider calls.
 - [ ] Validate actual OpenRouter inference/costs and Zernio creator operations — pending foundation and authorized capability tests.
-- [ ] Connect and authenticate Flutterwave V4 live — user authorized live credential request; sandbox setup intentionally deferred. Real transaction flows remain unverified.
+- [x] Connect and authenticate Flutterwave V4 live — provider and application credential paths returned HTTP 200 on read-only customer access; no funds moved.
+- [ ] Implement and verify Flutterwave live payment, FX, webhook and payout workflows — blocked on persistent financial foundation and account capabilities; sandbox verification intentionally deferred.
 - [ ] Confirm launch markets, permitted payment capabilities and payout hosting/IP requirements — Rwanda merchant registration confirmed; remaining details and provider tests pending.
 - [ ] Foundation: authentication/roles, RLS business isolation, persistent knowledge, workflow queue and provider adapters — blocked on Supabase.
 - [ ] Intelligence: research, routing, sourced memory, consent-protected shared intelligence and actual-cost accounting — blocked on foundation/OpenRouter.
