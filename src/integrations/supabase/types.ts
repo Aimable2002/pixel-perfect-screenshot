@@ -1169,6 +1169,70 @@ export type Database = {
           },
         ]
       }
+      campaign_assignments: {
+        Row: {
+          accepted_at: string
+          accrued_minor: number
+          business_id: string
+          campaign_id: string
+          cap_minor: number
+          creator_id: string
+          currency: string
+          id: string
+          payout_fee_rate: number
+          status: string
+          updated_at: string
+          view_rate_minor: number
+          watch_hour_rate_minor: number
+        }
+        ComputedFields: never
+        Insert: {
+          accepted_at?: string
+          accrued_minor?: number
+          business_id: string
+          campaign_id: string
+          cap_minor: number
+          creator_id: string
+          currency: string
+          id?: string
+          payout_fee_rate: number
+          status?: string
+          updated_at?: string
+          view_rate_minor: number
+          watch_hour_rate_minor: number
+        }
+        Update: {
+          accepted_at?: string
+          accrued_minor?: number
+          business_id?: string
+          campaign_id?: string
+          cap_minor?: number
+          creator_id?: string
+          currency?: string
+          id?: string
+          payout_fee_rate?: number
+          status?: string
+          updated_at?: string
+          view_rate_minor?: number
+          watch_hour_rate_minor?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "campaign_assignments_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "campaign_assignments_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "creator_campaigns"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       campaign_monitoring_runs: {
         Row: {
           action_taken: string | null
@@ -1454,6 +1518,142 @@ export type Database = {
           },
         ]
       }
+      campaign_publications: {
+        Row: {
+          assignment_id: string
+          business_id: string
+          campaign_id: string
+          created_at: string
+          creator_account_id: string
+          creator_id: string
+          id: string
+          last_synced_at: string | null
+          platform: string
+          platform_post_id: string | null
+          post_url: string
+          status: string
+          verified_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          assignment_id: string
+          business_id: string
+          campaign_id: string
+          created_at?: string
+          creator_account_id: string
+          creator_id: string
+          id?: string
+          last_synced_at?: string | null
+          platform: string
+          platform_post_id?: string | null
+          post_url: string
+          status?: string
+          verified_at?: string | null
+        }
+        Update: {
+          assignment_id?: string
+          business_id?: string
+          campaign_id?: string
+          created_at?: string
+          creator_account_id?: string
+          creator_id?: string
+          id?: string
+          last_synced_at?: string | null
+          platform?: string
+          platform_post_id?: string | null
+          post_url?: string
+          status?: string
+          verified_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "campaign_publications_assignment_id_fkey"
+            columns: ["assignment_id"]
+            isOneToOne: true
+            referencedRelation: "campaign_assignments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "campaign_publications_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "campaign_publications_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "creator_campaigns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "campaign_publications_creator_account_id_fkey"
+            columns: ["creator_account_id"]
+            isOneToOne: false
+            referencedRelation: "creator_accounts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      campaign_submissions: {
+        Row: {
+          assignment_id: string
+          business_id: string
+          caption: string
+          content_url: string
+          created_at: string
+          creator_id: string
+          id: string
+          review: Json | null
+          reviewed_at: string | null
+          script: string | null
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          assignment_id: string
+          business_id: string
+          caption: string
+          content_url: string
+          created_at?: string
+          creator_id: string
+          id?: string
+          review?: Json | null
+          reviewed_at?: string | null
+          script?: string | null
+          status?: string
+        }
+        Update: {
+          assignment_id?: string
+          business_id?: string
+          caption?: string
+          content_url?: string
+          created_at?: string
+          creator_id?: string
+          id?: string
+          review?: Json | null
+          reviewed_at?: string | null
+          script?: string | null
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "campaign_submissions_assignment_id_fkey"
+            columns: ["assignment_id"]
+            isOneToOne: false
+            referencedRelation: "campaign_assignments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "campaign_submissions_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       campaigns: {
         Row: {
           budget_minor: number
@@ -1528,6 +1728,300 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      creator_accounts: {
+        Row: {
+          created_at: string
+          display_name: string | null
+          followers: number | null
+          id: string
+          platform: string
+          provider_account_id: string
+          status: string
+          updated_at: string
+          user_id: string
+          username: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          display_name?: string | null
+          followers?: number | null
+          id?: string
+          platform: string
+          provider_account_id: string
+          status?: string
+          updated_at?: string
+          user_id: string
+          username?: string | null
+        }
+        Update: {
+          created_at?: string
+          display_name?: string | null
+          followers?: number | null
+          id?: string
+          platform?: string
+          provider_account_id?: string
+          status?: string
+          updated_at?: string
+          user_id?: string
+          username?: string | null
+        }
+        Relationships: []
+      }
+      creator_campaigns: {
+        Row: {
+          accrued_minor: number
+          approved_at: string | null
+          brief: string
+          budget_minor: number
+          business_id: string
+          closed_at: string | null
+          committed_minor: number
+          created_at: string
+          created_by: string
+          currency: string
+          duration_days: number
+          ends_at: string | null
+          id: string
+          max_creators: number
+          objective: string
+          per_creator_cap_minor: number
+          platforms: string[]
+          rationale: string
+          requirements: NonNullable<Json>
+          status: string
+          title: string
+          updated_at: string
+          view_rate_minor: number
+          watch_hour_rate_minor: number
+        }
+        ComputedFields: never
+        Insert: {
+          accrued_minor?: number
+          approved_at?: string | null
+          brief: string
+          budget_minor: number
+          business_id: string
+          closed_at?: string | null
+          committed_minor?: number
+          created_at?: string
+          created_by: string
+          currency: string
+          duration_days?: number
+          ends_at?: string | null
+          id?: string
+          max_creators: number
+          objective: string
+          per_creator_cap_minor: number
+          platforms?: string[]
+          rationale: string
+          requirements?: NonNullable<Json>
+          status?: string
+          title: string
+          updated_at?: string
+          view_rate_minor: number
+          watch_hour_rate_minor: number
+        }
+        Update: {
+          accrued_minor?: number
+          approved_at?: string | null
+          brief?: string
+          budget_minor?: number
+          business_id?: string
+          closed_at?: string | null
+          committed_minor?: number
+          created_at?: string
+          created_by?: string
+          currency?: string
+          duration_days?: number
+          ends_at?: string | null
+          id?: string
+          max_creators?: number
+          objective?: string
+          per_creator_cap_minor?: number
+          platforms?: string[]
+          rationale?: string
+          requirements?: NonNullable<Json>
+          status?: string
+          title?: string
+          updated_at?: string
+          view_rate_minor?: number
+          watch_hour_rate_minor?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "creator_campaigns_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      creator_earnings: {
+        Row: {
+          assignment_id: string
+          business_id: string
+          campaign_id: string
+          created_at: string
+          creator_id: string
+          currency: string
+          gross_minor: number
+          id: string
+          snapshot_id: string
+          verified_views: number
+          verified_watch_ms: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          assignment_id: string
+          business_id: string
+          campaign_id: string
+          created_at?: string
+          creator_id: string
+          currency: string
+          gross_minor: number
+          id?: string
+          snapshot_id: string
+          verified_views: number
+          verified_watch_ms?: number | null
+        }
+        Update: {
+          assignment_id?: string
+          business_id?: string
+          campaign_id?: string
+          created_at?: string
+          creator_id?: string
+          currency?: string
+          gross_minor?: number
+          id?: string
+          snapshot_id?: string
+          verified_views?: number
+          verified_watch_ms?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "creator_earnings_assignment_id_fkey"
+            columns: ["assignment_id"]
+            isOneToOne: false
+            referencedRelation: "campaign_assignments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "creator_earnings_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "creator_earnings_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "creator_campaigns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "creator_earnings_snapshot_id_fkey"
+            columns: ["snapshot_id"]
+            isOneToOne: true
+            referencedRelation: "performance_snapshots"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      creator_payouts: {
+        Row: {
+          admin_note: string | null
+          creator_id: string
+          currency: string
+          fee_minor: number
+          gross_minor: number
+          id: string
+          net_minor: number
+          payout_network: string
+          payout_phone: string
+          payout_reference: string | null
+          processed_at: string | null
+          processed_by: string | null
+          request_id: string
+          requested_at: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          admin_note?: string | null
+          creator_id: string
+          currency: string
+          fee_minor: number
+          gross_minor: number
+          id?: string
+          net_minor: number
+          payout_network: string
+          payout_phone: string
+          payout_reference?: string | null
+          processed_at?: string | null
+          processed_by?: string | null
+          request_id: string
+          requested_at?: string
+          status?: string
+        }
+        Update: {
+          admin_note?: string | null
+          creator_id?: string
+          currency?: string
+          fee_minor?: number
+          gross_minor?: number
+          id?: string
+          net_minor?: number
+          payout_network?: string
+          payout_phone?: string
+          payout_reference?: string | null
+          processed_at?: string | null
+          processed_by?: string | null
+          request_id?: string
+          requested_at?: string
+          status?: string
+        }
+        Relationships: []
+      }
+      creator_profiles: {
+        Row: {
+          bio: string | null
+          country: string
+          created_at: string
+          display_name: string
+          payout_network: string | null
+          payout_phone: string | null
+          updated_at: string
+          user_id: string
+          zernio_profile_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          bio?: string | null
+          country?: string
+          created_at?: string
+          display_name: string
+          payout_network?: string | null
+          payout_phone?: string | null
+          updated_at?: string
+          user_id: string
+          zernio_profile_id?: string | null
+        }
+        Update: {
+          bio?: string | null
+          country?: string
+          created_at?: string
+          display_name?: string
+          payout_network?: string | null
+          payout_phone?: string | null
+          updated_at?: string
+          user_id?: string
+          zernio_profile_id?: string | null
+        }
+        Relationships: []
       }
       deposits: {
         Row: {
@@ -2266,6 +2760,58 @@ export type Database = {
           },
         ]
       }
+      performance_snapshots: {
+        Row: {
+          business_id: string
+          captured_at: string
+          creator_id: string
+          id: string
+          publication_id: string
+          raw: NonNullable<Json>
+          source: string
+          views: number | null
+          watch_ms: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          business_id: string
+          captured_at?: string
+          creator_id: string
+          id?: string
+          publication_id: string
+          raw?: NonNullable<Json>
+          source: string
+          views?: number | null
+          watch_ms?: number | null
+        }
+        Update: {
+          business_id?: string
+          captured_at?: string
+          creator_id?: string
+          id?: string
+          publication_id?: string
+          raw?: NonNullable<Json>
+          source?: string
+          views?: number | null
+          watch_ms?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "performance_snapshots_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "performance_snapshots_publication_id_fkey"
+            columns: ["publication_id"]
+            isOneToOne: false
+            referencedRelation: "campaign_publications"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       phone_verification_challenges: {
         Row: {
           attempts: number
@@ -2330,6 +2876,11 @@ export type Database = {
           campaign_optimizer_default_min_clicks: number
           campaign_optimizer_default_min_results: number
           creator_campaigns_enabled: boolean
+          creator_default_max_creators: number
+          creator_min_payout_minor: number
+          creator_payout_fee_rate: number
+          creator_view_rate_minor: number | null
+          creator_watch_hour_rate_minor: number | null
           currency: string
           currency_precision: number
           daily_free_ai_credits: number
@@ -2399,6 +2950,11 @@ export type Database = {
           campaign_optimizer_default_min_clicks?: number
           campaign_optimizer_default_min_results?: number
           creator_campaigns_enabled?: boolean
+          creator_default_max_creators?: number
+          creator_min_payout_minor?: number
+          creator_payout_fee_rate?: number
+          creator_view_rate_minor?: number | null
+          creator_watch_hour_rate_minor?: number | null
           currency?: string
           currency_precision?: number
           daily_free_ai_credits?: number
@@ -2467,6 +3023,11 @@ export type Database = {
           campaign_optimizer_default_min_clicks?: number
           campaign_optimizer_default_min_results?: number
           creator_campaigns_enabled?: boolean
+          creator_default_max_creators?: number
+          creator_min_payout_minor?: number
+          creator_payout_fee_rate?: number
+          creator_view_rate_minor?: number | null
+          creator_watch_hour_rate_minor?: number | null
           currency?: string
           currency_precision?: number
           daily_free_ai_credits?: number
@@ -3398,6 +3959,10 @@ export type Database = {
         }
         Returns: boolean
       }
+      kaliza_accept_creator_assignment: {
+        Args: { p_campaign_id: string; p_creator_id: string }
+        Returns: string
+      }
       kaliza_admin_withdrawal_action: {
         Args: {
           p_action: string
@@ -3410,6 +3975,10 @@ export type Database = {
       kaliza_apply_subscription_renewal: {
         Args: { p_provider_transaction_id: string; p_subscription_id: string }
         Returns: boolean
+      }
+      kaliza_approve_creator_campaign: {
+        Args: { p_campaign_id: string; p_user_id: string }
+        Returns: Json
       }
       kaliza_claim_video_generation_jobs: {
         Args: { p_lease_seconds?: number; p_limit?: number }
@@ -3447,6 +4016,10 @@ export type Database = {
           isOneToOne: false
           isSetofReturn: true
         }
+      }
+      kaliza_close_creator_campaign: {
+        Args: { p_campaign_id: string; p_status: string }
+        Returns: number
       }
       kaliza_complete_payment: {
         Args: {
@@ -3508,6 +4081,16 @@ export type Database = {
         }
         Returns: number
       }
+      kaliza_record_performance: {
+        Args: {
+          p_publication_id: string
+          p_raw: Json
+          p_source: string
+          p_views: number
+          p_watch_ms: number
+        }
+        Returns: Json
+      }
       kaliza_recover_ai_credit_debt: {
         Args: { p_payment_intent_id: string; p_user_id: string }
         Returns: number
@@ -3519,6 +4102,10 @@ export type Database = {
       kaliza_release_campaign_reservation: {
         Args: { p_campaign_id: string; p_reason?: string }
         Returns: number
+      }
+      kaliza_request_creator_payout: {
+        Args: { p_creator_id: string; p_request_id: string }
+        Returns: string
       }
       kaliza_request_withdrawal: {
         Args: {
