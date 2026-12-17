@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { meQuery, overviewQuery } from "@/lib/queries";
 import { formatMinor } from "@/lib/credits";
+import { DepositForm } from "@/components/deposit-form";
 
 export const Route = createFileRoute("/_authenticated/wallet")({
   head: () => ({ meta: [{ title: "Wallet — Kaliza" }, { name: "description", content: "Campaign funds and AI credits." }, { property: "og:title", content: "Wallet — Kaliza" }, { property: "og:description", content: "Campaign funds and AI credits." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
@@ -35,9 +36,7 @@ function WalletPage() {
           <Row label="Spent" value={f(w?.spend)} />
           <Row label="Available" value={f(w?.remaining)} />
         </div>
-        <p className="mt-4 rounded-lg bg-muted p-3 text-xs text-muted-foreground">
-          {ov.data?.config?.payments_enabled ? "Deposits are processed through Flutterwave." : "Deposits are not open yet — payments are being set up and will appear here once verified."}
-        </p>
+        {ov.data?.config?.payments_enabled ? <DepositForm businessId={biz.id} currency={cur} precision={p} /> : <p className="mt-4 rounded-lg bg-muted p-3 text-xs text-muted-foreground">Deposits are switched off by an administrator.</p>}
       </section>
       <section className="rounded-xl border border-border bg-card p-5">
         <h2 className="font-semibold text-foreground">AI credits</h2>

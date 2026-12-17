@@ -1,0 +1,1 @@
+UPDATE public.platform_config SET currency = 'RWF', currency_precision = 0 WHERE id = true;

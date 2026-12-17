@@ -1,5 +1,5 @@
 // Server-only helpers: provider gateway calls and privileged database access.
-const GATEWAY = "https://connector-gateway.lovable.dev";
+export const GATEWAY = "https://connector-gateway.lovable.dev";
 
 /** Task routing: which model handles which kind of work. */
 export const MODEL_ROUTES = {
@@ -11,7 +11,7 @@ export async function adminClient() {
   return supabaseAdmin;
 }
 
-function gatewayHeaders(connKeyEnv: string): Record<string, string> {
+export function gatewayHeaders(connKeyEnv: string): Record<string, string> {
   const lovable = process.env["LOVABLE_API_KEY"];
   const conn = process.env[connKeyEnv];
   if (!lovable || !conn) throw new Error(`Provider connection not configured (${connKeyEnv})`);

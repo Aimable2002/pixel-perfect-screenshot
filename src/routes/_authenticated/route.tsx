@@ -1,7 +1,7 @@
 import { createFileRoute, Link, Outlet, redirect, useNavigate } from "@tanstack/react-router";
 import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { useEffect } from "react";
-import { Bot, LayoutDashboard, LogOut, Shield, Video, Wallet } from "lucide-react";
+import { Banknote, Bot, LayoutDashboard, Megaphone, LogOut, Shield, Video, Wallet } from "lucide-react";
 import { useServerFn } from "@tanstack/react-start";
 import { supabase } from "@/integrations/supabase/client";
 import { KalizaLogo } from "@/components/kaliza-logo";
@@ -42,10 +42,11 @@ function Shell() {
     ...(me.isCreator && me.businesses.length === 0 ? [] : [
       { to: "/dashboard" as const, label: "Overview", icon: LayoutDashboard },
       { to: "/agent" as const, label: "Kaliza agent", icon: Bot },
+      { to: "/campaigns" as const, label: "Campaigns", icon: Megaphone },
       { to: "/wallet" as const, label: "Wallet", icon: Wallet },
     ]),
     ...(me.isCreator ? [{ to: "/creator" as const, label: "Creator hub", icon: Video }] : []),
-    ...(me.isAdmin ? [{ to: "/admin" as const, label: "Administration", icon: Shield }] : []),
+    ...(me.isAdmin ? [{ to: "/admin" as const, label: "Administration", icon: Shield }, { to: "/operations" as const, label: "Creator operations", icon: Banknote }] : []),
   ];
 
   return (
