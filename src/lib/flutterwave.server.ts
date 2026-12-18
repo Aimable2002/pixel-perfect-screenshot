@@ -55,8 +55,6 @@ export async function createMobileMoneyCharge(input: {
   amount: number;
   currency: string;
   email: string;
-  firstName: string;
-  lastName: string;
   phone: string; // national digits
   network: string;
   idempotencyKey: string;
@@ -69,7 +67,6 @@ export async function createMobileMoneyCharge(input: {
       reference: input.reference,
       customer: {
         email: input.email,
-        name: { first: input.firstName, last: input.lastName },
         phone: { country_code: "250", number: input.phone },
       },
       payment_method: {
